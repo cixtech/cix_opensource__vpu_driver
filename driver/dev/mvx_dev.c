@@ -847,7 +847,8 @@ static int mvx_devfreq_remove(struct mvx_dev_ctx *ctx)
         device_link_del(ctx->opp_dl);
         ctx->opp_dl = NULL;
     }
-    dev_pm_domain_detach(ctx->opp_pmdomain, true);
+    if (!IS_ERR_OR_NULL(ctx->opp_pmdomain))
+        dev_pm_domain_detach(ctx->opp_pmdomain, true);
 
     return 0;
 }
